@@ -1,0 +1,61 @@
+# ==============================
+# Python & Virtual Environments
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# ==============================
+# Vector Store & Data (Important!)
+# ==============================
+# Prevent committing your vector database and raw documents
+chroma_store/
+data/
+*.json
+*.docx
+*.pptx
+*.sqlite
+*.sqlite3
+*.db
+
+# ==============================
+# Build & Distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# ==============================
+# Testing & Linting Caches
+# ==============================
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ==============================
+# Jupyter Notebooks
+# ==============================
+.ipynb_checkpoints/
+*.ipynb
+
+# ==============================
+# IDEs & OS Files
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db-e 
+# Log files
+logs/
+-e 
+# Environment variables — never commit secrets
+.env
