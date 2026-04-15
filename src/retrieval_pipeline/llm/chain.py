@@ -26,6 +26,7 @@ from loguru import logger
 
 from retrieval_pipeline.config import PipelineConfig
 from retrieval_pipeline.llm.prompts import RAG_PROMPT
+from retrieval_pipeline.observability import configure_langsmith
 
 
 def format_docs(docs: list[Document]) -> str:
@@ -72,6 +73,7 @@ def build_rag_chain(config: PipelineConfig | None = None) -> Runnable:
         If ``GROQ_API_KEY`` is not set.
     """
     cfg = config or PipelineConfig()
+    configure_langsmith(cfg)
 
     if not cfg.groq_api_key:
         msg = "GROQ_API_KEY is not set. Add it to your .env file or export it as an environment variable."

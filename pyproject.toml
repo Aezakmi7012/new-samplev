@@ -12,6 +12,7 @@ dependencies = [
     "httpx",
     "langchain-groq",
     "langgraph",
+    "langsmith",
     "jq",
     "langchain",
     "langchain-classic",

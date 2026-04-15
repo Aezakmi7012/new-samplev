@@ -14,6 +14,7 @@ from retrieval_pipeline.cli.dispatcher import parse_cli_args, run_cli
 from retrieval_pipeline.cli.mode_handlers import load_pipeline_from_existing_store
 from retrieval_pipeline.config import PipelineConfig
 from retrieval_pipeline.logging_config import setup_logging
+from retrieval_pipeline.observability import configure_langsmith
 from retrieval_pipeline.retrieval.indexing import ingest_source, run_pipeline
 
 __all__ = [
@@ -26,5 +27,6 @@ __all__ = [
 if __name__ == "__main__":
     setup_logging()
     cfg = PipelineConfig()
+    configure_langsmith(cfg)
     mode, source_arg = parse_cli_args(sys.argv)
     raise SystemExit(run_cli(mode, source_arg, cfg))

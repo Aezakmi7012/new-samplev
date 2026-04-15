@@ -21,6 +21,7 @@ from loguru import logger
 from retrieval_pipeline.agent.tools import send_email, web_search
 from retrieval_pipeline.config import PipelineConfig
 from retrieval_pipeline.llm.prompts import get_agent_system_prompt
+from retrieval_pipeline.observability import configure_langsmith
 from retrieval_pipeline.retrieval.pipeline import RetrievalPipeline
 
 # ---------------------------------------------------------------------------
@@ -231,6 +232,8 @@ class AgentBuilder:
         if not self._config.groq_api_key:
             msg = "GROQ_API_KEY is not set. Add it to .env or export as environment variable."
             raise ValueError(msg)
+
+        configure_langsmith(self._config)
 
         logger.debug(
             "_build_llm | model='{}' temperature={} max_tokens={}",

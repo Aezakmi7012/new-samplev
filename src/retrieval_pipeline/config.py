@@ -49,6 +49,14 @@ class PipelineConfig(BaseSettings):
         Maximum tokens the LLM may generate per response.
     llm_temperature : float
         Sampling temperature for the LLM (0.0 = deterministic).
+    langsmith_tracing : bool
+        Toggle LangSmith tracing on/off for LangChain/LangGraph runs.
+    langsmith_endpoint : str
+        LangSmith API base URL.
+    langsmith_api_key : str
+        LangSmith API key used for telemetry upload.
+    langsmith_project : str
+        Project name used to group traces in LangSmith.
     pipeline_source : str
         Default document source path, loaded from ``PIPELINE_SOURCE`` in
         the environment or ``.env`` file.
@@ -113,6 +121,26 @@ class PipelineConfig(BaseSettings):
         ge=0.0,
         le=2.0,
         description="LLM sampling temperature.",
+    )
+
+    # ── Observability (LangSmith) ───────────────────────────────────────
+    langsmith_tracing: bool = Field(
+        default=False,
+        description="Enable LangSmith tracing for LangChain/LangGraph runs.",
+    )
+    langsmith_endpoint: str = Field(
+        default="https://api.smith.langchain.com",
+        min_length=1,
+        description="LangSmith API endpoint.",
+    )
+    langsmith_api_key: str = Field(
+        default="",
+        description="LangSmith API key.",
+    )
+    langsmith_project: str = Field(
+        default="retrieval-pipeline",
+        min_length=1,
+        description="LangSmith project name for trace grouping.",
     )
 
     # ── Source ───────────────────────────────────────────────────────────
@@ -226,6 +254,10 @@ try:
     GROQ_MODEL: str = _defaults.groq_model
     LLM_MAX_TOKENS: int = _defaults.llm_max_tokens
     LLM_TEMPERATURE: float = _defaults.llm_temperature
+    LANGSMITH_TRACING: bool = _defaults.langsmith_tracing
+    LANGSMITH_ENDPOINT: str = _defaults.langsmith_endpoint
+    LANGSMITH_API_KEY: str = _defaults.langsmith_api_key
+    LANGSMITH_PROJECT: str = _defaults.langsmith_project
     PIPELINE_SOURCE: str = _defaults.pipeline_source
     TAVILY_API_KEY: str = _defaults.tavily_api_key
     SMTP_HOST: str = _defaults.smtp_host

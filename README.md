@@ -77,6 +77,23 @@ python -m retrieval_pipeline.main agent
 
 ---
 
+## LangSmith tracing (optional)
+
+LangSmith is now integrated into the runtime. To enable tracing, set these
+variables in your `.env` file:
+
+```bash
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=your_langsmith_api_key_here
+LANGSMITH_PROJECT=retrieval-pipeline
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+```
+
+When enabled, `chain`, `graph`, and `agent` mode executions are traced
+automatically and grouped under your configured project.
+
+---
+
 ## For Docling
 
 (Codespaces didn’t have it — ignore if you don’t face this error)

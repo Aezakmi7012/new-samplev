@@ -50,4 +50,5 @@ AGENT_QUERIES: list[str] = [
         "Search the web for a quick summary of what LangChain tool-calling agents are, "
         "and email the explanation to vh12234_aiml22@velhightech.com."
     ),
+    "Hi how are you doing ",
 ]

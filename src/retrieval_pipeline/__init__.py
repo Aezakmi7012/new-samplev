@@ -24,6 +24,7 @@ from retrieval_pipeline.llm.prompts import (
     RAG_SYSTEM_PROMPT,
 )
 from retrieval_pipeline.logging_config import setup_logging
+from retrieval_pipeline.observability import configure_langsmith
 from retrieval_pipeline.retrieval.display import ResultsDisplay
 from retrieval_pipeline.retrieval.pipeline import RetrievalPipeline
 
@@ -62,6 +63,7 @@ __all__ = [
     "build_agent",
     "build_graph",
     "build_rag_chain",
+    "configure_langsmith",
     "format_docs",
     "send_email",
     "setup_logging",
